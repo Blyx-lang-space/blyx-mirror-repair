@@ -2,7 +2,7 @@
   "name": "blyx-mirror-repair",
   "displayName": "Mirror Repair for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Schedule missing mirror blocks and disclose availability only after a consistency probe.",
   "license": "MIT",
   "engines": {
