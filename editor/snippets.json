@@ -1,0 +1,27 @@
+{
+  "mirror_repair_start": {
+    "prefix": "mirror_repair_start",
+    "body": "mirror_repair_start()",
+    "description": "Mirror Repair \u00b7 Schedule missing mirror blocks and disclose availability only after a consistency probe."
+  },
+  "mirror_repair_step": {
+    "prefix": "mirror_repair_step",
+    "body": "mirror_repair_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Mirror Repair \u00b7 Schedule missing mirror blocks and disclose availability only after a consistency probe."
+  },
+  "mirror_repair_command": {
+    "prefix": "mirror_repair_command",
+    "body": "mirror_repair_command(${1:snapshot})",
+    "description": "Mirror Repair \u00b7 Schedule missing mirror blocks and disclose availability only after a consistency probe."
+  },
+  "mirror_repair_replay": {
+    "prefix": "mirror_repair_replay",
+    "body": "mirror_repair_replay(${1:events}, ${2:values})",
+    "description": "Mirror Repair \u00b7 Schedule missing mirror blocks and disclose availability only after a consistency probe."
+  },
+  "Import mirror_repair": {
+    "prefix": "use_mirror_repair",
+    "body": "use vendor::mirror_repair::mirror_repair;",
+    "description": "Import the installed Mirror Repair module"
+  }
+}

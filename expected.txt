@@ -1,0 +1,5 @@
+enqueue_blocks
+verify_mirror
+enqueue_blocks
+verify_mirror
+enable_reads

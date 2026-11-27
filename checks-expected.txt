@@ -1,0 +1,14 @@
+enqueue_blocks
+verify_mirror
+enqueue_blocks
+verify_mirror
+enable_reads
+0
+reject
+0
+enable_reads
+true
+true
+true
+true
+true

@@ -1,0 +1,36 @@
+use std::cli;
+use vendor::mirror_repair::mirror_repair;
+
+fn main() {
+    let mut state = mirror_repair_start();
+    state = mirror_repair_step(state, "missing", 3.0);
+    println!(mirror_repair_command(state));
+    state = mirror_repair_step(state, "copied", 3.0);
+    println!(mirror_repair_command(state));
+    state = mirror_repair_step(state, "corrupt", 1.0);
+    println!(mirror_repair_command(state));
+    state = mirror_repair_step(state, "copied", 1.0);
+    println!(mirror_repair_command(state));
+    state = mirror_repair_step(state, "clean", 0.0);
+    println!(mirror_repair_command(state));
+    println!(len(mirror_repair_step([], "bad", 0.0)));
+    println!(mirror_repair_command(mirror_repair_step(mirror_repair_start(), "unrecognized", 0.0)));
+    println!(len(mirror_repair_replay(args_new(), [1])));
+    let mut events = args_new();
+    events = args_push(events, "missing");
+    events = args_push(events, "copied");
+    events = args_push(events, "corrupt");
+    events = args_push(events, "copied");
+    events = args_push(events, "clean");
+    println!(mirror_repair_command(mirror_repair_replay(events, [3, 3, 1, 1, 0])));
+    let branch_0 = mirror_repair_step([0, 0, 0], "missing", 1.0);
+    println!(at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && mirror_repair_command(branch_0) == "enqueue_blocks");
+    let branch_1 = mirror_repair_step([1, 2, 0], "copied", 1.0);
+    println!(at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && mirror_repair_command(branch_1) == "reduce_backlog");
+    let branch_2 = mirror_repair_step([1, 0, 0], "copied", 0.0);
+    println!(at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && mirror_repair_command(branch_2) == "verify_mirror");
+    let branch_3 = mirror_repair_step([2, 0, 0], "corrupt", 1.0);
+    println!(at(branch_3, 0) == 1.0 && at(branch_3, 1) == 1.0 && mirror_repair_command(branch_3) == "enqueue_blocks");
+    let branch_4 = mirror_repair_step([2, 0, 0], "clean", 0.0);
+    println!(at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && mirror_repair_command(branch_4) == "enable_reads");
+}

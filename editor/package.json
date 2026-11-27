@@ -1,0 +1,28 @@
+{
+  "name": "blyx-mirror-repair",
+  "displayName": "Mirror Repair for Blyx",
+  "publisher": "RahulChaube",
+  "version": "0.1.1",
+  "description": "Schedule missing mirror blocks and disclose availability only after a consistency probe.",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "icon": "icon.png",
+  "homepage": "https://nest.blyx-lang.space/packages/mirror_repair.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahulchaube1/blyx-mirror-repair.git"
+  },
+  "contributes": {
+    "snippets": [
+      {
+        "language": "blyx",
+        "path": "./snippets.json"
+      }
+    ]
+  }
+}
