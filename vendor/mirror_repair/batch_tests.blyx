@@ -1,0 +1,23 @@
+use std::cli;
+use mirror_repair;
+use batch;
+
+fn main() {
+    let first = mirror_repair_replay_chunk(mirror_repair_start(), args_push(args_push(args_new(), "missing"), "unrecognized"), [3.0, 0]);
+    let checkpoint = mirror_repair_resume(first);
+    let tail = mirror_repair_replay_chunk(checkpoint, args_push(args_push(args_push(args_push(args_new(), "copied"), "corrupt"), "copied"), "clean"), [3.0, 1.0, 1.0, 0.0]);
+    if at(first, 0) != 1.0 || at(first, 1) != 1.0 || mirror_repair_command(checkpoint) != "enqueue_blocks" { process_exit(1); }
+    if at(tail, 0) != 0.0 || at(tail, 1) != 4.0 { process_exit(2); }
+    let expected = mirror_repair_replay(args_push(args_push(args_push(args_push(args_push(args_new(), "missing"), "copied"), "corrupt"), "copied"), "clean"), [3.0, 3.0, 1.0, 1.0, 0.0]);
+    let recovered = mirror_repair_resume(tail);
+    if len(recovered) != 3 || mirror_repair_command(recovered) != "enable_reads" { process_exit(3); }
+    let mut i = 0;
+    while i < 3 { if at(expected, i) != at(recovered, i) { process_exit(4); } i += 1; }
+    let empty = mirror_repair_replay_chunk(checkpoint, args_new(), []);
+    if at(empty, 0) != 0.0 || at(empty, 1) != 0.0 || mirror_repair_command(mirror_repair_resume(empty)) != "enqueue_blocks" { process_exit(5); }
+    if at(mirror_repair_replay_chunk(checkpoint, args_new(), [1]), 0) != 2.0 { process_exit(6); }
+    if at(mirror_repair_replay_chunk([], args_new(), []), 0) != 3.0 { process_exit(7); }
+    if len(mirror_repair_resume([0, 0, -1, 0, 0])) != 0 || len(mirror_repair_resume([7, 0, 0, 0, 0])) != 0 { process_exit(8); }
+    let refused = mirror_repair_replay_chunk(mirror_repair_start(), args_push(args_new(), "unrecognized"), [0]);
+    if at(refused, 0) != 1.0 || at(refused, 1) != 0.0 { process_exit(9); }
+}
